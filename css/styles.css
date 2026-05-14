@@ -1,0 +1,335 @@
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #F9FAFC; color: #181E4B; }
+
+    /* ── HEADER ── */
+    header {
+      background: #6B5CFF;
+      color: #fff;
+      padding: 1.5rem 2rem;
+    }
+    header h1 { font-size: 1.5rem; }
+    header p  { font-size: 0.9rem; opacity: 0.85; margin-top: 0.3rem; }
+
+    .tags-header {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.8rem;
+    }
+    .tag {
+      padding: 0.2rem 0.75rem;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .tag-closure  { background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.4); }
+    .tag-callback { background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.4); }
+    .tag-this     { background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.4); }
+    .tag-dom      { background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.4); }
+
+    /* ── LAYOUT PRINCIPAL ── */
+    .contenedor {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .col-izquierda { grid-column: 1; }
+    .col-derecha   { grid-column: 2; }
+    .col-completa  { grid-column: 1 / -1; }
+
+    /* ── TARJETAS ── */
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 1.4rem 1.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #6B5CFF;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #ECF0F6;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* ── FORMULARIO ── */
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #6B5CFF;
+      margin-bottom: 0.25rem;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.55rem 0.85rem;
+      border: 2px solid #ECF0F6;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      margin-bottom: 0.8rem;
+      outline: none;
+      transition: border 0.2s;
+      font-family: inherit;
+    }
+    input:focus, select:focus { border-color: #6B5CFF; }
+
+    .btn {
+      background: #6B5CFF;
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1.3rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+    .btn:hover        { background: #5546E8; }
+    .btn-danger       { background: #FE654F; }
+    .btn-danger:hover { background: #e0452f; }
+    .btn-secondary       { background: #E2E8F0; color: #181E4B; }
+    .btn-secondary:hover { background: #CBD5E1; }
+
+    /* ── LISTA DE EMPLEADOS ── */
+    .empleado-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.65rem 0.9rem;
+      border: 2px solid #ECF0F6;
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+      font-size: 0.85rem;
+      transition: border 0.2s;
+    }
+    .empleado-item:hover { border-color: #6B5CFF; }
+    .empleado-item.activo { border-color: #6B5CFF; background: #EDE9FF; }
+
+    .empleado-info { flex: 1; }
+    .empleado-nombre {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: #181E4B;
+    }
+    .empleado-detalle {
+      font-size: 0.76rem;
+      color: #64748B;
+      margin-top: 0.15rem;
+    }
+
+    .empleado-acciones {
+      display: flex;
+      gap: 0.3rem;
+    }
+    .empleado-acciones button {
+      background: #EDE9FF;
+      color: #6B5CFF;
+      border: none;
+      padding: 3px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.75rem;
+      transition: background 0.15s;
+    }
+    .empleado-acciones button:hover { background: #6B5CFF; color: #fff; }
+    .empleado-acciones .btn-elim {
+      background: #FFE8E4;
+      color: #FE654F;
+    }
+    .empleado-acciones .btn-elim:hover { background: #FE654F; color: #fff; }
+
+    /* ── ESTADÍSTICAS ── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+    .stat-box {
+      background: #F9FAFC;
+      border: 2px solid #ECF0F6;
+      border-radius: 8px;
+      padding: 0.8rem;
+      text-align: center;
+    }
+    .stat-box .stat-num {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #6B5CFF;
+      line-height: 1;
+    }
+    .stat-box .stat-label {
+      font-size: 0.72rem;
+      color: #64748B;
+      margin-top: 0.2rem;
+    }
+
+    /* ── FILTROS ── */
+    .filtros {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .filtro-btn {
+      background: #F9FAFC;
+      border: 2px solid #ECF0F6;
+      color: #64748B;
+      padding: 0.3rem 0.8rem;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filtro-btn:hover  { border-color: #6B5CFF; color: #6B5CFF; }
+    .filtro-btn.activo { background: #6B5CFF; border-color: #6B5CFF; color: #fff; }
+
+    /* ── TABLA DE RESULTADOS ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    th {
+      background: #6B5CFF;
+      color: #fff;
+      padding: 0.5rem 0.8rem;
+      text-align: left;
+      font-size: 0.8rem;
+    }
+    td {
+      padding: 0.45rem 0.8rem;
+      border-bottom: 1px solid #ECF0F6;
+    }
+    tr:nth-child(even) { background: #F9FAFC; }
+    .badge-dept {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      border-radius: 99px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+    .dept-tech    { background: #EDE9FF; color: #6B5CFF; }
+    .dept-ventas  { background: #D1FAF0; color: #065F46; }
+    .dept-rrhh    { background: #FEF3C7; color: #92400E; }
+    .dept-diseno  { background: #FFE8E4; color: #7F1D1D; }
+
+    /* ── NOTIFICACIONES ── */
+    .notif-area {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-width: 300px;
+    }
+    .notif {
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      animation: entrar 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    @keyframes entrar {
+      from { opacity: 0; transform: translateX(20px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    .notif-ok      { background: #D1FAF0; border-left: 4px solid #5ACCA4; color: #065F46; }
+    .notif-error   { background: #FFE8E4; border-left: 4px solid #FE654F; color: #7F1D1D; }
+    .notif-info    { background: #EDE9FF; border-left: 4px solid #6B5CFF; color: #3B2FAA; }
+    .notif-warning { background: #FEF3C7; border-left: 4px solid #E6CA52; color: #92400E; }
+
+    /* ── HISTORIAL ── */
+    .historial-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.78rem;
+      color: #64748B;
+      padding: 0.35rem 0;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    .historial-item:last-child { border-bottom: none; }
+    .historial-item .hist-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #6B5CFF;
+      flex-shrink: 0;
+    }
+    .hist-hora {
+      font-size: 0.7rem;
+      color: #94A3B8;
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    /* ── ESTADO VACÍO ── */
+    .estado-vacio {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #94A3B8;
+      font-size: 0.85rem;
+    }
+    .estado-vacio .icono { font-size: 2rem; margin-bottom: 0.4rem; }
+
+    /* ── BUSCADOR ── */
+    .buscador-wrap {
+      position: relative;
+      margin-bottom: 0.8rem;
+    }
+    .buscador-wrap input {
+      padding-left: 2.2rem;
+      margin-bottom: 0;
+    }
+    .buscador-wrap .icono-buscar {
+      position: absolute;
+      left: 0.7rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94A3B8;
+      font-size: 0.9rem;
+    }
+
+    /* ── BARRA DE PROGRESO SALARIO ── */
+    .salario-barra {
+      height: 5px;
+      background: #ECF0F6;
+      border-radius: 99px;
+      margin-top: 3px;
+      overflow: hidden;
+    }
+    .salario-fill {
+      height: 100%;
+      background: #6B5CFF;
+      border-radius: 99px;
+      transition: width 0.4s;
+    }
+    footer{
+      text-align: center;
+      padding: 1rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .contenedor {
+        grid-template-columns: 1fr;
+      }
+      .col-izquierda,
+      .col-derecha,
+      .col-completa { grid-column: 1; }
+    }
