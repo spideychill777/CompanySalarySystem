@@ -52,8 +52,8 @@
       <label for="inputAntiguedad">Años de antigüedad</label>
       <input type="number" id="inputAntiguedad" placeholder="Ej: 3" min="0" />
 
-      <button id="btnAgregar" class="btn" onclick="agregarEmpleado()">Agregar empleado</button>
-      <button class="btn btn-secondary" onclick="limpiarFormulario()">Limpiar</button>
+      <button id="btnAgregar" class="btn">Agregar empleado</button>
+      <button id="btnLimpiarFormulario" class="btn btn-secondary">Limpiar</button>
     </div>
 
     <!-- HISTORIAL DE ACCIONES (closure privado) -->
@@ -71,7 +71,7 @@
         </div>
       </div>
       <br>
-      <button id="btnLimpiarHistorial" class="btn btn-danger" onclick="limpiarHistorial()">Borrar historial</button>
+      <button id="btnLimpiarHistorial" class="btn btn-danger">Borrar historial</button>
     </div>
 
   </div>
@@ -115,17 +115,16 @@
           type="text"
           id="inputBuscar"
           placeholder="Buscar por nombre..."
-          oninput="buscarEmpleados(this.value)"
         />
       </div>
 
       <!-- Filtros por departamento -->
       <div class="filtros">
-        <button class="filtro-btn activo" onclick="filtrarPorDept('todos', this)">Todos</button>
-        <button class="filtro-btn" onclick="filtrarPorDept('tech', this)">💻 Tech</button>
-        <button class="filtro-btn" onclick="filtrarPorDept('ventas', this)">📊 Ventas</button>
-        <button class="filtro-btn" onclick="filtrarPorDept('rrhh', this)">👥 RRHH</button>
-        <button class="filtro-btn" onclick="filtrarPorDept('diseno', this)">🎨 Diseño</button>
+        <button class="filtro-btn activo" data-dept="todos">Todos</button>
+        <button class="filtro-btn" data-dept="tech">💻 Tech</button>
+        <button class="filtro-btn" data-dept="ventas">📊 Ventas</button>
+        <button class="filtro-btn" data-dept="rrhh">👥 RRHH</button>
+        <button class="filtro-btn" data-dept="diseno">🎨 Diseño</button>
       </div>
 
       <!-- Lista dinámica -->
@@ -159,8 +158,8 @@
           <label for="filtroMax">Salario máximo</label>
           <input type="number" id="filtroMax" placeholder="Ej: 5000000" style="margin-bottom:0" />
         </div>
-        <button id="btnGenerar" class="btn" onclick="generarReporte()">Generar reporte</button>
-        <button id="btnReset" class="btn btn-secondary" onclick="resetearReporte()">Resetear</button>
+        <button id="btnGenerar" class="btn">Generar reporte</button>
+        <button id="btnReset" class="btn btn-secondary">Resetear</button>
       </div>
 
       <div id="tablaReporte">
@@ -181,7 +180,7 @@
      JAVASCRIPT — ESCRIBE AQUÍ TU SOLUCIÓN
      Lee con cuidado qué se espera de cada función antes de empezar.
 ════════════════════════════════════════════════════════════ -->
-<script src="js/main.js"></script>
+<script type="module" src="js/main.js"></script>
 </body>
 <footer>
   <div>
